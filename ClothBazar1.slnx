@@ -1,3 +1,5 @@
 <Solution>
+  <Project Path="ClothBazar1.Database/ClothBazar1.Database.csproj" Id="1be06d84-83db-4ba9-be8e-6fa7270598c0" />
+  <Project Path="ClothBazar1.Entities/ClothBazar1.Entities.csproj" />
   <Project Path="ClothBazar1.Web/ClothBazar1.Web.csproj" />
 </Solution>

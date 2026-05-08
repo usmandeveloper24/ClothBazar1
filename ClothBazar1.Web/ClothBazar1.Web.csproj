@@ -16,4 +16,9 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.6" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\ClothBazar1.Database\ClothBazar1.Database.csproj" />
+    <ProjectReference Include="..\ClothBazar1.Entities\ClothBazar1.Entities.csproj" />
+  </ItemGroup>
+
 </Project>
