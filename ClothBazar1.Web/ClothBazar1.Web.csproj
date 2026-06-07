@@ -14,9 +14,11 @@
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.6" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.6" PrivateAssets="all" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="10.0.6" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.2" />
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\ClothBazar.Services\ClothBazar.Services.csproj" />
     <ProjectReference Include="..\ClothBazar1.Database\ClothBazar1.Database.csproj" />
     <ProjectReference Include="..\ClothBazar1.Entities\ClothBazar1.Entities.csproj" />
   </ItemGroup>

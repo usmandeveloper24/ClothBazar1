@@ -45,6 +45,7 @@
 
 //app.Run();
 
+using ClothBazar.Services;
 using ClothBazar1.Database;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -58,7 +59,10 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
 // DbContext (FIXED: CBContext use ho raha hai)
 builder.Services.AddDbContext<CBContext>(options =>
     options.UseSqlServer(connectionString));
+builder.Services.AddControllersWithViews();
 
+builder.Services.AddScoped<CategoryServices>();
+builder.Services.AddScoped<ProductService>();
 builder.Services.AddDatabaseDeveloperPageExceptionFilter();
 
 // Identity (FIXED: CBContext used)
@@ -96,7 +100,7 @@ app.MapStaticAssets();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Home}/{action=Index}/{id?}")
+    pattern: "{controller=Home}/{action=index}/{id?}")
     .WithStaticAssets();
 
 app.MapRazorPages()

@@ -6,7 +6,7 @@ namespace ClothBazar1.Entities
 {
    public class Category: BaseEntity
     {
-       
-        public  List<Product> Products { get; set; }
+        public string ImageURL { get; set; }
+        public  virtual List<Product> Products { get; set; }
     }
 }

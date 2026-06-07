@@ -22,6 +22,10 @@ namespace ClothBazar1.Database
 {
     public class CBContext : DbContext
     {
+        public CBContext()
+        {
+        }
+
         public CBContext(DbContextOptions<CBContext> options)
             : base(options)
         {

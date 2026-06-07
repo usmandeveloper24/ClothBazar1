@@ -1,0 +1,139 @@
+﻿<h2>Product Table</h2>
+
+<button id="btncreate">CreateNew</button>
+
+<input type="text" id="searchTxt" placeholder="Search Product" />
+
+<div id="actionContainer"></div>
+
+<div id="tableContainer"></div>
+
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    $(document).ready(function () {
+
+    loadTable();
+
+    // CREATE BUTTON
+    $("#btncreate").click(function () {
+
+    $("#actionContainer")
+    .load('/Product/Create');
+
+    });
+
+    // SEARCH
+    $("#searchTxt").keyup(function () {
+
+    var searchValue = $(this).val();
+
+    loadTable(searchValue);
+
+    });
+
+    });
+
+    // LOAD TABLE
+    function loadTable(search = "") {
+
+    $("#tableContainer")
+    .load('/Product/ProductTable?search=' + search);
+
+    }
+
+    // CREATE PRODUCT
+    $("#actionContainer").on("submit", "#createForm", function (e) {
+
+    e.preventDefault();
+
+    var formData = new FormData(this);
+
+    $.ajax({
+
+    url: '/Product/Create',
+    type: 'POST',
+    data: formData,
+
+    processData: false,
+    contentType: false,
+
+    success: function () {
+
+    loadTable();
+
+    $("#actionContainer").html("");
+
+    }
+
+    });
+
+    });
+
+    // EDIT BUTTON
+    $("#tableContainer").on("click", ".btnEdit", function () {
+
+    var id = $(this).data("id");
+
+    $("#actionContainer")
+    .load('/Product/Edit?id=' + id);
+
+    });
+
+    // UPDATE PRODUCT
+    $("#actionContainer").on("submit", "#editForm", function (e) {
+
+    e.preventDefault();
+
+    var formData = new FormData(this);
+
+    $.ajax({
+
+    url: '/Product/Edit',
+    type: 'POST',
+    data: formData,
+
+    processData: false,
+    contentType: false,
+
+    success: function () {
+
+    loadTable();
+
+    $("#actionContainer").html("");
+
+    }
+
+    });
+
+    });
+
+    // DELETE PRODUCT
+    $("#tableContainer").on("click", ".btnDelete", function () {
+
+    var id = $(this).data("id");
+
+    if (confirm("Are you sure you want to delete this product?")) {
+
+    $.ajax({
+
+    url: '/Product/Delete',
+    type: 'POST',
+
+    data: { id: id },
+
+    success: function () {
+
+    loadTable();
+
+    }
+
+    });
+
+    }
+
+    });
+
+</script>

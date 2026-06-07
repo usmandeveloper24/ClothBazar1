@@ -1,0 +1,102 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@* @{
+    @model ClothBazar1.Entities.Product;
+
+
+    ViewBag.Title = "Create";
+
+    <h2>Create Product</h2>
+
+}
+<form asp-action="Create" method="post">
+    
+    
+    
+    
+    
+    
+    
+    
+    <form/> *@
+@model ClothBazar1.Entities.ViewModel.ProductViewModel
+
+@{
+    ViewBag.Title = "Create";
+}
+
+<h2 class="mb-4">Create Product</h2>
+
+<form id="createForm"
+      asp-action="Create"
+      asp-controller="Product"
+      method="post"
+      enctype="multipart/form-data">
+
+    <!-- NAME -->
+    <div class="mb-3">
+
+        <label class="form-label">Name</label>
+
+        <input type="text"
+               name="Name"
+               class="form-control" />
+
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="mb-3">
+
+        <label class="form-label">Description</label>
+
+        <input type="text"
+               name="Description"
+               class="form-control" />
+
+    </div>
+
+    <!-- PRICE -->
+    <div class="mb-3">
+
+        <label class="form-label">Price</label>
+
+        <input type="number"
+               name="Price"
+               class="form-control" />
+
+    </div>
+
+    <!-- CATEGORY -->
+    <div class="mb-3">
+
+        <label class="form-label">Category</label>
+
+        <select name="CategoryId"
+                class="form-select"
+                asp-items="@(new SelectList(ViewBag.Categories, "ID", "Name"))">
+
+            <option value="">-- Select Category --</option>
+
+        </select>
+
+    </div>
+
+    <!-- IMAGE -->
+    <div class="mb-3">
+
+        <label class="form-label">Image</label>
+
+        <input type="file"
+               name="ImageFile"
+               class="form-control" />
+
+    </div>
+
+    <!-- BUTTON -->
+    <button type="submit"
+            class="btn btn-primary">
+        Save Product
+    </button>
+
+</form>

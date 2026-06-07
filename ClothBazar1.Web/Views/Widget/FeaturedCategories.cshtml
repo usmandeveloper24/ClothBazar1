@@ -1,0 +1,30 @@
+﻿
+@*
+    For more information on enabling MVC for empty projects, visit http://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@model List<ClothBazar1.Entities.Category>
+
+<div class="row">
+
+    @foreach (var category in Model)
+    {
+        <div class="col-md-3 mb-3">
+
+            <div class="card">
+
+                <img src="@category.ImageURL"
+                     class="card-img-top"
+                     style="height:200px; object-fit:cover;" />
+
+                <div class="card-body text-center">
+
+                    <h5>@category.Name</h5>
+
+                </div>
+
+            </div>
+
+        </div>
+    }
+
+</div>

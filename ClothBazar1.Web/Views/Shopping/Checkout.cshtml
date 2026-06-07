@@ -1,0 +1,24 @@
+﻿@model ClothBazar1.Entities.ViewModel.ShopViewModel
+
+<h2>Shopping Cart</h2>
+
+<h4>Total Items: @Model.CartProductsCount</h4>
+
+<h4>Total Amount: @Model.TotalAmount</h4>
+
+<table class="table">
+
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+    </tr>
+
+    @foreach (var item in Model.Products)
+    {
+        <tr>
+            <td>@item.Name</td>
+            <td>@item.Price</td>
+        </tr>
+    }
+
+</table>

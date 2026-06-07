@@ -11,8 +11,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace ClothBazar1.Database.Migrations
 {
     [DbContext(typeof(CBContext))]
-    [Migration("20260508185159_InitialCreate")]
-    partial class InitialCreate
+    [Migration("20260516231411_InitialCrea")]
+    partial class InitialCrea
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -53,12 +53,12 @@ namespace ClothBazar1.Database.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ID"));
 
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Description")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
-
-                    b.Property<int>("GetCategoryID")
-                        .HasColumnType("int");
 
                     b.Property<string>("Name")
                         .IsRequired()
@@ -69,7 +69,7 @@ namespace ClothBazar1.Database.Migrations
 
                     b.HasKey("ID");
 
-                    b.HasIndex("GetCategoryID");
+                    b.HasIndex("CategoryId");
 
                     b.ToTable("Products");
                 });
@@ -78,7 +78,7 @@ namespace ClothBazar1.Database.Migrations
                 {
                     b.HasOne("ClothBazar1.Entities.Category", "GetCategory")
                         .WithMany("Products")
-                        .HasForeignKey("GetCategoryID")
+                        .HasForeignKey("CategoryId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

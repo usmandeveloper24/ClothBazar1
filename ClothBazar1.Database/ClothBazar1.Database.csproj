@@ -19,4 +19,8 @@
     <ProjectReference Include="..\ClothBazar1.Entities\ClothBazar1.Entities.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Migrations\" />
+  </ItemGroup>
+
 </Project>

@@ -1,8 +1,140 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<h1 class="text-center my-3">Home Page Loaded with Theme</h1>
+
+<!-- HERO SECTION -->
+
+<section id="intro" class="position-relative mt-4">
+    <div class="container-lg">
+
+        <div class="swiper main-swiper">
+            <div class="swiper-wrapper">
+
+                <div class="swiper-slide">
+                    <img src="@Url.Content("~/images/card-image1.jpg")"
+                         class="img-fluid" />
+                </div>
+
+                <div class="swiper-slide">
+                    <img src="@Url.Content("~/images/card-image2.jpg")"
+                         class="img-fluid" />
+                </div>
+
+                <div class="swiper-slide">
+                    <img src="@Url.Content("~/images/card-image3.jpg")"
+                         class="img-fluid" />
+                </div>
+
+            </div>
+
+            <div class="swiper-pagination"></div>
+
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURED CATEGORIES -->
+
+<section class="my-5">
+    <div class="container">
+
+        <h2 class="mb-4">Featured Categories</h2>
+
+        <div id="categoriesContainer">
+            <!-- Categories Widget Load Here -->
+        </div>
+
+    </div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+
+<section class="my-5">
+    <div class="container">
+
+        <h2 class="mb-4">Featured Products</h2>
+
+        <div class="row g-4" id="productContainer">
+            <!-- AJAX PRODUCTS LOAD HERE -->
+        </div>
+
+    </div>
+</section>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<script>
+
+    $(document).ready(function () {
+
+    loadCategories();
+    loadProducts();
+
+    });
+
+    function loadCategories() {
+
+    $.ajax({
+    url: '/Widget/FeaturedCategories',
+    type: 'GET'
+    })
+    .done(function (response) {
+
+    $("#categoriesContainer").html(response);
+
+    })
+    .fail(function () {
+
+    alert("Failed to load categories");
+
+    });
+
+    }
+
+    function loadProducts() {
+
+    $.ajax({
+    url: '/Product/ProductTable',
+    type: 'GET'
+    })
+    .done(function (response) {
+
+    $("#productContainer").html(response);
+
+    })
+    .fail(function () {
+
+    alert("Failed to load products");
+
+    });
+
+    }
+
+    $(document).on("click", ".pageBtn", function () {
+
+    var pageNo = $(this).data("page");
+
+    $.ajax({
+    url: '/Product/ProductTable',
+    type: 'GET',
+    data: {
+    pageNo: pageNo
+    }
+    })
+    .done(function (response) {
+
+    $("#productContainer").html(response);
+
+    })
+    .fail(function () {
+
+    alert("Pagination Failed");
+
+    });
+
+    });
+
+</script>

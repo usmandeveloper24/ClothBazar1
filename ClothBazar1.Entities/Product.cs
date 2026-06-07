@@ -6,8 +6,10 @@ namespace ClothBazar1.Entities
 {
     public class Product:BaseEntity
     {
-        public  Category GetCategory { get; set; }
-        
-        public  double Price { get; set; }
+        //public  Category GetCategory { get; set; }
+        public int CategoryId { get; set; }
+        public  decimal Price { get; set; }
+        public string ImageURL { get; set; }
+        public virtual Category Category { get; set; }
     }
 }
