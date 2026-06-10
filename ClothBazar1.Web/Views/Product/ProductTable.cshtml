@@ -32,8 +32,12 @@
                         <span class="text-muted">No Image</span>
                     }
                 </td>
-
-                <td>@product.Name</td>
+                <td>
+                    <a href="/Product/Details/@product.ID">
+                        @product.Name
+                    </a>
+                </td>
+               @*  <td>@product.Name</td> *@
 
                 <td>
                     @(product.Category != null ? product.Category.Name : "--")

@@ -72,6 +72,18 @@ namespace ClothBazar1.Web.Controllers
 
             return Ok();
         }
+        [HttpGet]
+        public IActionResult Details(int id)
+        {
+            var product = _products.GetProductById(id);
+
+            if (product == null)
+            {
+                return NotFound();
+            }
+
+            return View(product);
+        }
 
         [HttpPost]
         public IActionResult Delete(int id)

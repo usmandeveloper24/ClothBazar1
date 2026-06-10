@@ -41,7 +41,13 @@ namespace ClothBazar.Services
         {
             return _context.Categories.ToList();
         }
-
+        public List<Product> GetRelatedProducts(int categoryId, int productId)
+        {
+            return _context.Products
+                .Where(x => x.CategoryId == categoryId && x.ID != productId)
+                .Take(4)
+                .ToList();
+        }
         // ADD PRODUCT
         public void AddProduct(ProductViewModel model)
         {
